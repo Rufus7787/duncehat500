@@ -55,7 +55,7 @@ something in the app and you hear it on the MPC.
 
 Double-click a pad's name and the grid turns into a piano roll for that one sample. Play it on the keys, drag notes to
 the right pitch, write a bassline out of a single hit. The MPC can store about one octave up and down per note. With
-the Octave Notes add-on from duncehatOS it goes to three.
+the [Octave Notes add-on](https://github.com/Rufus7787/duncehatOS/raw/main/addons/OCTNOTES.WAV) it goes to three.
 
 ### SAMPLE + PROG: chop a break, play it a minute later
 
@@ -186,8 +186,9 @@ The app writes into the memory of a running drum machine, so it's careful about 
 
 - **An Akai MPC500 with [Open500](https://github.com/M45K/open500).** That's the official OS 1.31 with a loader for
   add-ons. No hardware mod, and fully reversible.
-- **`HUB.WAV`** from Open500 and **`MIDISCR.WAV` v22** from [duncehatOS](https://github.com/Rufus7787/duncehatOS). That
-  second one is the MPC's half of this app. Older versions work too, with fewer features.
+- **[`HUB.WAV`](https://github.com/Rufus7787/duncehatOS/raw/main/docs/addons/HUB.WAV)** and **[`MIDISCR.WAV`](https://github.com/Rufus7787/duncehatOS/raw/main/addons/MIDISCR.WAV)** on the
+  MPC's card. HUB is Open500's add-on manager. MIDISCR is the MPC's half of this app, and has to be the one from
+  [duncehatOS](https://github.com/Rufus7787/duncehatOS): Open500 has a file with the same name that can do less.
 - **A MIDI interface**, connected both ways. I use a CME U2MIDI Pro.
 - **A computer with Python 3.** I use Windows. Other systems are untested, and the card as a drive is Windows only.
 
@@ -204,27 +205,14 @@ python duncehat.py --demo     # the virtual MPC, no hardware needed
 python duncehat.py            # the real one
 ```
 
-1. On the MPC, load `HUB.WAV` and then `MIDISCR.WAV`. Put both in your Autoload folder and they load by themselves.
+1. Copy [`HUB.WAV`](https://github.com/Rufus7787/duncehatOS/raw/main/docs/addons/HUB.WAV) and
+   [`MIDISCR.WAV`](https://github.com/Rufus7787/duncehatOS/raw/main/addons/MIDISCR.WAV) to the MPC's card and load them in that
+   order. Put both in your Autoload folder and they load by themselves.
 2. In the app, choose your MIDI ports in the MIDI menu (top right).
 3. The top bar says `link up · MIDI Screen v22`. Open SEQ + TRACK and your sequence is there.
 4. Want to change something? Switch on **LIVE EDIT** in the top bar.
 
 Only one program can use the MIDI port at a time, so close Open500's `screen.html` first.
-
-<details>
-<summary><b>Building MIDISCR.WAV</b></summary>
-
-The WAV isn't in git, so build it from the source in duncehatOS:
-
-```
-git clone https://github.com/Rufus7787/duncehatOS.git
-cd duncehatOS
-python sdk/addons/wav_midiscreen.py
-```
-
-This writes `sdk/MIDISCR.WAV` first. After that the script runs its emulator tests, which need a patched MPC500 OS. If
-you only want the WAV, you can ignore what happens after it's written.
-</details>
 
 <details>
 <summary><b>Keys and start options</b></summary>
