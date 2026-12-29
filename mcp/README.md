@@ -1,4 +1,6 @@
-# duncehat MCP: let Claude test the app
+# duncehat MCP: let Claude use the app
+
+What you can do with it: see [Claude can play it too](../README.md#claude-can-play-it-too).
 
 `duncehat_mcp.py` is an MCP server. The Claude desktop app starts it, and Claude can then start the duncehat
 app, take screenshots, click and type in it, read its state and log, and run the `test_*.py` files.
@@ -8,7 +10,10 @@ The socket part (one JSON line per request, with request ids) is in `debugclient
 ## Setup (once)
 
 1. `pip install mcp` (in the same Python that runs the app: PySide6, mido, python-rtmidi).
-2. Open `%APPDATA%\Claude\claude_desktop_config.json` (Claude desktop app: Settings → Developer → Edit Config) and add:
+2. Run `python mcp/add_to_claude_config.py` in the repo folder. It finds Claude's config, makes a backup and adds the
+   server. Options: `--allow-real-mpc`, `--allow-live-writes`, `--demo-only` (the default).
+
+   Or by hand: open `claude_desktop_config.json` (Claude desktop app: Settings → Developer → Edit Config) and add:
 
 ```json
 {
@@ -26,7 +31,7 @@ The socket part (one JSON line per request, with request ids) is in `debugclient
 ```
 
    If `python` isn't on PATH (or you use a venv), put the full path to `python.exe` in `command`.
-3. Restart the Claude desktop app.
+3. Quit the Claude desktop app completely (tray icon too) and start it again.
 
 ## Tools
 
@@ -37,7 +42,7 @@ The socket part (one JSON line per request, with request ids) is in `debugclient
 | `screenshot(target)` | PNG of the window or one widget |
 | `widgets(filter)` | visible widgets: id `w…`, class, objectName, text, tooltip, **path**, rect |
 | `click`, `drag`, `key`, `type_text` | mouse and keyboard (x/y inside a widget for the painted grid/pads); the answer says if a dialog/menu opened, and has `t` (log clock) |
-| `set_mode(i)` | 0 MPC MODE · 1 SEQ + TRACK · 2 SYNTH · 3 HISTORY |
+| `set_mode(i)` | 0 MPC MODE · 1 SEQ + TRACK · 2 SYNTH · 3 HISTORY · 4 SAMPLE + PROG · 5 EFFECTS · 6 SONG |
 | `state()` | mode, status, LCD, transport, MPC seq/track, sequence summary, open popups/dialogs, `busy` + `idle`, `t` |
 | `dialog(press, value)` | the open QMessageBox / QInputDialog / QMenu: text, buttons or items; press a button or (sub)menu item, fill in a value |
 | `wait_for(...)` | wait until status / LCD / log text, idle, a dialog, a mode or other state fields hold (instead of sleeps) |

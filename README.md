@@ -7,6 +7,8 @@ It's a desktop app (Python + Qt) that talks to a real MPC500 over a plain MIDI c
 draws what's in there, and writes your edits straight back. No exporting, no importing, no second copy of your song that
 gets out of sync. **The MPC is the boss.**
 
+And there's an [MCP server](#claude-can-play-it-too) in it, so **Claude can use your MPC500 too**. Really.
+
 ![The sequence THE CRYPT in the grid: 16 bars at 200 BPM, 1675 notes on 42 tracks](docs/img/the-crypt.png)
 
 <p align="center"><i>THE CRYPT: 16 bars at 200 BPM, 1675 notes on 42 tracks. Read live from my MPC500.<br>
@@ -16,7 +18,7 @@ On the MPC itself you'd get to see two lines of it.</i></p>
 > A hobby project by Rufus Frederiks, still in progress. It's tested on one MPC500: mine. The newest parts have had the
 > least testing, so keep backups of your card.
 
-**Jump to:** [What it does](#what-it-does) · [Is it safe?](#is-it-safe) · [What you need](#what-you-need) ·
+**Jump to:** [What it does](#what-it-does) · [Claude can play it too](#claude-can-play-it-too) · [Is it safe?](#is-it-safe) · [What you need](#what-you-need) ·
 [Getting started](#getting-started) · [How it works](#how-it-works) · [Credits](#credits)
 
 ## Why
@@ -107,6 +109,65 @@ track a fader, **LCD Lit** is one big LCD with the menus around it, and **Night 
 ![The Pad Jam skin: big pads, transport and 16 steps](docs/img/pad-jam.png)
 
 And **Pad Jam** is all pads. You'll find them under Settings > Skin.
+
+## Claude can play it too
+
+This is the part I still can't quite believe. The app has an **MCP server** built in: a plug that lets an AI use a program.
+Connect it to Claude, and Claude can see the app, click in it, and work on the real MPC500 on your desk.
+
+```mermaid
+flowchart LR
+    you(["You: go nuts on this loop"]) --> claude["Claude"]
+    claude <-->|MCP| app["duncehat500"]
+    app <-->|MIDI cable| mpc["Your MPC500"]
+    mpc -->|"what you hear"| you
+```
+
+A drum machine from the 2000s, with an AI on the other end of the MIDI cable. What we've done with it so far:
+
+- **Made music.** THE CRYPT, at the top of this page, came out of a night like this. I said what I wanted, Claude wrote the
+  parts as MIDI files and imported them into the MPC track by track, and I listened and told it what was wrong. Later I
+  asked it to go nuts on an 8-bar loop, and got eight variations back, each in its own sequence.
+- **Tested the app on real hardware.** Claude goes through a checklist on the MPC: click, read the MPC's screen, compare,
+  undo. I sit next to it and say what I hear.
+- **Hunted bugs.** It can also start a virtual MPC that misbehaves on purpose, with slow, lost and double messages, and
+  see what breaks.
+- **Took the screenshots on this page.**
+
+Claude can't hear a thing, by the way. The ears are your job.
+
+### What it gets
+
+| | |
+|---|---|
+| **Eyes** | screenshots, the MPC's LCD, the sequence, the log, the HISTORY list |
+| **Hands** | click, drag, type, press keys, answer dialogs, wait until something has happened |
+| **A safe place to play** | the virtual MPC, which is where it starts unless you allow more |
+| **A test bench** | runs the app's own tests and reads the results |
+
+### Set it up
+
+You need the Claude desktop app. In the `duncehat500` folder:
+
+```
+pip install mcp
+python mcp/add_to_claude_config.py
+```
+
+The script makes a backup of Claude's config first, and only touches its own entry. Quit Claude completely, start it again,
+and ask it to start duncehat500 in demo mode.
+
+**You decide how far it can go.** Without an option, Claude only gets the virtual MPC:
+
+| Run the script with | Claude can |
+|---|---|
+| nothing | use the virtual MPC |
+| `--allow-real-mpc` | also read your real MPC and press its buttons |
+| `--allow-live-writes` | also switch LIVE EDIT on there, and change what's in memory |
+
+Pressing buttons includes the MPC's own LOAD, SAVE and delete pages, so save your work and have a backup before you hand
+over the real one. All the tools are in [mcp/README.md](mcp/README.md). It's a normal MCP server, so other AI apps that
+speak MCP should work too, but I've only used it with Claude.
 
 ## Is it safe?
 
@@ -205,7 +266,7 @@ There's more in [app/README.md](app/README.md). The rest of the repo:
 | Path | What |
 |---|---|
 | `app/` | the desktop app and its tests |
-| `mcp/` | lets Claude start and test the app ([how](mcp/README.md)) |
+| `mcp/` | the MCP server: [Claude can play it too](#claude-can-play-it-too) |
 | `tools/` | probe scripts used to find things in the MPC's memory |
 | `notes/` | early test log |
 
