@@ -1,6 +1,6 @@
 # Tools
 
-Python scripts for duncehatOS. Install deps: `pip install mido python-rtmidi`
+Python scripts for finding things in the MPC500's memory (used while building duncehat500). Install deps: `pip install mido python-rtmidi`
 
 - `track_select_probe.py` (READ-ONLY): pick tracks on the MPC, type their numbers; lists the memory spots that follow
   the current track (u8 / u16 / u32, incl. pointers to the 0x30-byte track records). `--again` re-analyses the saved

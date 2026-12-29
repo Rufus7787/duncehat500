@@ -1,5 +1,5 @@
 """
-theme.py - colours and fonts of duncehatOS, taken from photos of Rufus' own MPC500.
+theme.py - colours and fonts of duncehat500, taken from photos of Rufus' own MPC500.
 
 Colours were sampled from a daylight-corrected top-down photo (white paper as reference),
 so they are the real panel colours, not the warm lamp-lit close-ups.

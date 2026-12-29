@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# never commit Akai firmware or memory dumps
+*.bin
+*.os2
+*.zip
+
+# add-on builds and samples don't belong here (the add-ons live in duncehatOS)
+*.wav
+*.WAV

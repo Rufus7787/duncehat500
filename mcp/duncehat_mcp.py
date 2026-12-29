@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from debugclient import DebugClient, wait_for as _wait_for      # the socket protocol (request ids), no MCP code
 
-APP_DIR = HERE.parent / "app"                       # duncehat/app
+APP_DIR = HERE.parent / "app"                       # the app folder next to mcp/
 PORT = int(os.environ.get("DUNCEHAT_DEBUG_PORT", "8765"))
 ALLOW_REAL = os.environ.get("DUNCEHAT_ALLOW_REAL_MPC") == "1"
 ALLOW_WRITES = os.environ.get("DUNCEHAT_ALLOW_LIVE_WRITES") == "1"
@@ -334,7 +334,7 @@ def eval_in_app(code: str) -> str:
 
 @mcp.tool()
 def run_tests(names: list[str] | None = None, timeout_s: int = 300) -> dict:
-    """Run the app's test files (test_*.py in duncehat/app, virtual MPC, no window). names = e.g.
+    """Run the app's test files (test_*.py in app/, virtual MPC, no window). names = e.g.
     ['test_note_select']; empty = all. Returns pass/fail and the output tail per file."""
     files = sorted(APP_DIR.glob("test_*.py"))
     if names:

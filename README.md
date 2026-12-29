@@ -1,73 +1,70 @@
-# duncehatOS
+# duncehat500
 
 **The Akai MPC500 on your desktop: see and edit what's in your MPC, live, while it plays.**
 
-duncehatOS is a desktop app (Python + Qt) that talks to a real MPC500 over a plain MIDI cable. It is built on
-[Open500](https://github.com/M45K/open500) by M45K, which adds new pages to the MPC500 from WAV files, without a
-hardware mod. Everything here lives in this `duncehat/` folder. The rest of the repo is Open500 as it is upstream.
+duncehat500 is a desktop app (Python + Qt) that talks to a real MPC500 over a plain MIDI cable. It needs two things on
+the MPC: [Open500](https://github.com/M45K/open500) by M45K, which adds new pages to the MPC500 from WAV files without
+a hardware mod, and the add-ons from **[duncehatOS](https://github.com/Rufus7787/duncehat_os)**, my fork of it.
 
-The idea: sequences recorded the old-school way on the MPC, made visible and editable on a big screen. No
-exporting or importing, and no copy of your project in the app. **The MPC is the boss**: the app reads its
-memory and writes small, checked changes back into it.
+| Repo | What |
+|---|---|
+| **duncehat500** (this one) | the app on your computer |
+| **[duncehatOS](https://github.com/Rufus7787/duncehat_os)** | the add-ons that run on the MPC itself |
 
-> Work in progress by Rufus Frederiks. Every feature below has been tested on my own MPC500, but it's a hobby
-> project: keep backups of your card.
+The idea: sequences recorded the old-school way on the MPC, made visible and editable on a big screen. No exporting or
+importing. **The MPC is the boss**: the app reads its memory and writes small, checked changes back into it.
+
+> Work in progress by Rufus Frederiks. I test on my own MPC500, but it's a hobby project and the newest parts have had
+> the least testing: keep backups of your card.
 
 ## What it does
 
-### MPC MODE
-The MPC500's front panel, drawn after photos of my own unit. Every pad, button, cursor key and the DATA wheel is
-clickable and drives the real MPC. The LCD is mirrored in the app.
-
-### SEQ + TRACK (live)
-The sequence that is selected on the MPC, read straight from its memory and kept in sync while it plays.
-
-- **Sequences list:** all 99 sequences with name, bars, BPM and event count, the MPC's current one marked, and
-  how full the sequence memory is.
-- **Tracks:** every track with its program, mute and solo. Click a track and the MPC selects it too. Change
-  track on the MPC and the app follows.
-- **Grid:** every note on its pad row, with the MPC's playhead. Each track's notes use that track's own
-  program, so they land on the right pads.
-- **Edit notes:** velocity lane, length (drag the edge), move to another pad or time, add (double-click),
-  remove (Del), box select, copy / paste, and move or copy notes to another track.
-- **Sequence settings:** tempo, length in bars, and renaming the sequence and its tracks.
-- **PADS panel:** sound settings of the current program, live (level, tune, attack, decay, filter, pan…).
+- **MPC MODE:** the MPC500's front panel, drawn after photos of my own unit. The pads, buttons, cursor keys and DATA
+  wheel are clickable and drive the real MPC. The LCD is mirrored in the app.
+- **SEQ + TRACK:** the MPC's current sequence, live.
+  - Every note in a grid with the MPC's playhead, per track, on the right pads for that track's program.
+  - Edit notes: velocity, length, pad, time, pitch (piano roll per pad), Pencil, copy / paste, quantize.
+  - Tracks: mute, solo, rename, choose the program, import a MIDI file.
+  - Sequences: switch, queue the next one, make, copy, delete, rename, tempo, length.
+- **SAMPLE + PROG:** the programs in the MPC's memory with their pads and samples, editable live. Or open a WAV, chop
+  it, put the slices on pads and bounce it to the MPC as a program.
+- **EFFECTS:** the MPC's effect sets, master compressor and EQ.
+- **SONG:** build and play the MPC's songs.
+- **SYNTH:** knobs and a keyboard for the Mono Synth add-on. Parked: it still has a stuck-note bug.
+- **LOAD / SAVE:** the MPC's card as a list of folders, and the card as a drive in Windows without pulling the cable.
+- **HISTORY:** what you did. `Ctrl+Z` / `Ctrl+Y` undo and redo most changes on the MPC too (not effects or trims).
 
 ### How changes stay safe
-- **LIVE EDIT is off by default.** Until you switch it on, the app only watches.
-- Every write is checked: the app reads the bytes first and compares them with what it expects. It writes only
-  the bytes that change, then reads them back. If anything doesn't match, it stops and reads the sequence again.
+
+- **LIVE EDIT is off at every start.** Until you switch it on, the app doesn't edit the MPC's memory. The buttons, pads
+  and LOAD / SAVE do work: they press the MPC's own keys.
+- Edits to sequences, tracks and songs are checked: the app compares what's in memory with what it expects, writes only
+  what changes, and reads it back. If something doesn't match, it stops and tells you.
 - Adding, removing and reordering notes only happens while the MPC is stopped.
 - While the MPC records, the app sends nothing in the background (the MPC would record it as SysEx).
-- Changes go into the MPC's memory, **never into its flash**. Use SAVE on the MPC to keep them on the card.
+- Changes go into the MPC's memory, **never into its flash**. Save to keep them on the card.
 
 ## What you need
 
 - An Akai MPC500 with Open500 installed (OS 1.31 patched with the
-  [Open500 installer](https://github.com/M45K/open500): no hardware mod, fully reversible) and `HUB.WAV` loaded.
-- **The duncehatOS version of MIDI Screen** (`MIDISCR.WAV`, v19). It is Open500's MIDI Screen plus a fix for
-  audio crackle while playing (v12), commands to add, remove and move notes (v13), to make, copy and delete
-  whole sequences (v14), to mute / solo tracks and redraw the MPC's screen with the OS's own routines (v15), the
-  LOAD page's USB mode without pulling the cable (v16 / v17), and fast reads (v18: packed reads + a hash, so the app
-  loads a sequence it has seen before in a moment; v19: notes sent as only the bytes that changed, ~4x fewer bytes
-  than v17; older versions still work, just slower). See
-  [Building MIDI Screen](#building-midi-screen) below.
+  [Open500 installer](https://github.com/M45K/open500): no hardware mod, fully reversible).
+- `HUB.WAV` from Open500, and **`MIDISCR.WAV` v22 from [duncehatOS](https://github.com/Rufus7787/duncehat_os)**. It is
+  Open500's MIDI Screen plus the commands this app uses. With an older version the app still works, with less in it.
 - A MIDI interface connected both ways (MPC MIDI OUT → PC, PC → MPC MIDI IN). I use a CME U2MIDI Pro.
-- A computer with Python 3 (I use Windows; the app is plain Qt, so other systems should work but
-  are untested).
+- A computer with Python 3. I use Windows; other systems are untested, and the card-as-a-drive part is Windows only.
 
 ## Getting started
 
 ```
-git clone https://github.com/Rufus7787/duncehat_os.git
-cd duncehat_os/duncehat/app
-pip install PySide6 mido python-rtmidi
+git clone https://github.com/Rufus7787/duncehat500.git
+cd duncehat500/app
+pip install PySide6 mido python-rtmidi numpy
 python duncehat.py --demo     # try it first with the virtual MPC, no hardware needed
 python duncehat.py            # the real MPC
 ```
 
-On the MPC: load `HUB.WAV` and the duncehatOS `MIDISCR.WAV` (how to load add-ons: see Open500's README). In the app, pick your MIDI ports in the
-MIDI menu (top right). The status bar shows `link up · MIDI Screen v13` when everything is connected.
+On the MPC: load `HUB.WAV`, then the duncehatOS `MIDISCR.WAV`. In the app, pick your MIDI ports in the MIDI menu (top
+right). The status bar shows `link up · MIDI Screen v22` when everything is connected.
 
 Only one program can use the MIDI port at a time: close Open500's `screen.html` or other MIDI tools first.
 
@@ -75,59 +72,51 @@ Only one program can use the MIDI port at a time: close Open500's `screen.html` 
 |---|---|
 | `--demo` | virtual MPC, no hardware |
 | `--live-writes` | start with LIVE EDIT switched on |
-| `--seq-debug` | print what the live sequence watch sees |
-| `--led-debug` | print which MPC LEDs are lit |
-| `--daw` | also show the parked DAW mode (see below) |
+| `--wav FILE` | open a WAV in SAMPLE + PROG |
+| `--daw` | also show the parked DAW mode |
+| `--seq-debug`, `--led-debug` | print what the app sees on the MPC |
 
-Keys: `Ctrl+1` MPC MODE, `Ctrl+2` SEQ + TRACK, `F11` full screen.
+Keys: `Ctrl+1` … `Ctrl+7` switch tabs, `Ctrl+L` LOAD / SAVE, `Ctrl+,` options, `F11` full screen.
 
-### Building MIDI Screen
+Your settings, bounces and card copies are in `Documents/duncehatOS`: the app had that name first.
 
-`duncehat/build/` is not in git, so build the card file yourself from the source in `sdk/addons/`:
+### Building MIDISCR.WAV
+
+The WAV isn't in git, so build it from the source in duncehatOS:
 
 ```
+git clone https://github.com/Rufus7787/duncehat_os.git
 cd duncehat_os
 python sdk/addons/wav_midiscreen.py
 ```
 
-This writes `sdk/MIDISCR.WAV` first. After that the script runs its emulator tests, which need a patched
-`mpc500_loader.bin` from the Open500 installer in `sdk/`. If you only want the WAV, you can ignore what happens
-after it's written. Copy `MIDISCR.WAV` to the MPC's card and load it like any other Open500 add-on.
+This writes `sdk/MIDISCR.WAV` first. After that the script runs its emulator tests, which need a patched MPC500 OS. If
+you only want the WAV, you can ignore what happens after it's written. Copy it to the MPC's card.
 
 ## Tests (no hardware needed)
 
 ```
-cd duncehat/app
+cd app
 python test_live_edit.py
 ```
 
-This runs the SEQ + TRACK page offscreen against the virtual MPC and checks the virtual memory byte for byte
-after every edit.
+Every `test_*.py` runs by itself, offscreen, against the virtual MPC.
 
 ## Folder layout
 
 | Path | What |
 |---|---|
-| `duncehat/app/` | the desktop app (see `app/README.md` for how it talks to the MPC) |
-| `duncehat/tools/` | read-only probe scripts used to find things in the MPC's memory (see `tools/README.md`) |
-| `duncehat/notes/` | test results and findings |
-| `sdk/addons/wav_midiscreen.py` | MIDI Screen, extended for duncehatOS (v12 crackle fix, v13 notes, v14 sequences, v15 mute / solo / redraw) |
-| `firmware/` | local copies of the MPC500 OS: **never committed** (`*.bin` is in `.gitignore`) |
+| `app/` | the desktop app (see [app/README.md](app/README.md) for how it talks to the MPC) |
+| `mcp/` | lets Claude start and test the app (see [mcp/README.md](mcp/README.md)) |
+| `tools/` | probe scripts used to find things in the MPC's memory |
+| `notes/` | early test log |
 
-Main app files: `seqtrack.py` (SEQ + TRACK page and live editing), `seqread.py` (memory layout of a
-sequence), `seqlist.py` (sequences list), `progedit.py` (PADS panel), `link.py` (MIDI link),
-`protocol.py` (Open500 messages), `virtual_mpc.py` (the pretend MPC for `--demo` and the tests).
+## Known limits
 
-## Known limits / coming next
-
-- Switching sequences from the app (click a row in the list) is the next step. For now, pick a sequence on the
-  MPC and the app follows.
-- No undo for live edits yet.
+- Some edits made on the MPC itself (a step-edited velocity, for example) only show up after **Read again**.
 - If you press REC on the MPC while the app is busy, its SysEx messages can end up in the recording.
-- The MPC screen draws pad and track numbers 10, 11 and 12 with special characters that the app doesn't show
-  right yet.
-- **DAW mode** (`--daw`) is parked: app-only patterns, MIDI import/export and project files. It comes back later
-  as a separate mode for building things in the app and sending them to the MPC.
+- MAIN VOLUME, REC GAIN and the Q-link slider can't be controlled from the app.
+- **DAW mode** (`--daw`) is parked: app-only patterns and project files.
 
 ## Credits
 
@@ -139,15 +128,9 @@ sequence), `seqlist.py` (sequences list), `progedit.py` (PADS panel), `link.py` 
   helped confirm memory addresses and program/pad offsets.
 - Built together with Claude (Anthropic); commits made together carry a `Co-Authored-By` line.
 
-## For me: remotes and upstream
-
-- `origin` = this fork on GitHub; `upstream` = M45K/open500.
-- Pull Open500 updates into `main` with `git fetch upstream` + `git merge upstream/main`, then merge `main` into
-  `duncehat-app` (the default branch, where duncehatOS lives).
-- Sending a fix upstream: branch from `upstream/main` (not from my branches), commit only the fix, push it and
-  open a pull request.
+Until 29 December 2026 this app lived in the `duncehat/` folder of duncehat_os. Its commits came along, with new ids.
 
 ## License
 
-GPL v3, like Open500 (see `LICENSE`). This repository contains no Akai code: you need your own copy of the
+GPL v3, like Open500 (see [LICENSE](LICENSE)). This repository contains no Akai code: you need your own copy of the
 official MPC500 OS.

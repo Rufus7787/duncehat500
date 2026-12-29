@@ -84,7 +84,13 @@ class FakePeek:
     """Pretend MPC memory, filled with Open500's test sequence (8 bars of drums). For testing without hardware."""
 
     def __init__(self):
-        sys.path.insert(0, os.path.join(HERE, "..", "..", "sdk"))
+        # the test sequence is in Open500's sdk/ folder: OPEN500_SDK, or a duncehatOS clone next to this repo
+        git = os.path.join(HERE, "..", "..")
+        places = [os.environ.get("OPEN500_SDK", "")] + [os.path.join(git, n, "sdk") for n in ("duncehatOS", "duncehat_os")]
+        sdk = next((p for p in places if p and os.path.exists(os.path.join(p, "testseq.py"))), None)
+        if not sdk:
+            sys.exit("--demo needs Open500's sdk/testseq.py: clone duncehatOS next to this repo, or set OPEN500_SDK")
+        sys.path.insert(0, sdk)
         from testseq import make_seq
         self.ram = {}
         self.count = 0

@@ -1,5 +1,5 @@
 """
-skins - extra looks (and workflows) for duncehatOS, next to the Original.
+skins - extra looks (and workflows) for duncehat500, next to the Original.
 
 The Original is not a skin: it is the app exactly as it always was, and it stays the default. A skin is a module
 in this folder with:
@@ -207,7 +207,7 @@ def skin_menu(win, parent):
         m.clear()
         grp = QActionGroup(m)
         cur, running = saved(), getattr(win, "skin_id", ORIGINAL)
-        for sid, title, blurb in [(ORIGINAL, "Original (default)", "The duncehatOS look as it always was.")] \
+        for sid, title, blurb in [(ORIGINAL, "Original (default)", "The duncehat500 look as it always was.")] \
                 + available():
             a = QAction(title + ("  ·  running now" if sid == running and sid != cur else ""), m, checkable=True)
             a.setChecked(sid == cur)

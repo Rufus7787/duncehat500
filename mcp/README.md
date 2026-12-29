@@ -15,7 +15,7 @@ The socket part (one JSON line per request, with request ids) is in `debugclient
   "mcpServers": {
     "duncehat": {
       "command": "python",
-      "args": ["C:\\git\\duncehat_os\\duncehat\\mcp\\duncehat_mcp.py"],
+      "args": ["C:\\git\\duncehat500\\mcp\\duncehat_mcp.py"],
       "env": {
         "DUNCEHAT_ALLOW_REAL_MPC": "0",
         "DUNCEHAT_ALLOW_LIVE_WRITES": "0"
@@ -73,7 +73,7 @@ before a job has started: wait for its result where you can.
 Every request has an id and the app echoes it. A call that times out (default 30 s) marks the connection dirty;
 its answer, if it still comes, is thrown away, and the next call gets its own answer (before, all answers after a
 timeout were one behind). `app/test_debugserver.py` tests this (and the dialogs, menus, targets and `wait_for`):
-`QT_QPA_PLATFORM=offscreen python test_debugserver.py` in `duncehat/app`, or `run_tests(["test_debugserver"])`.
+`QT_QPA_PLATFORM=offscreen python test_debugserver.py` in `app`, or `run_tests(["test_debugserver"])`.
 
 ## Safety
 

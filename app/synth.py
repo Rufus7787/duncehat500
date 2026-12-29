@@ -275,7 +275,7 @@ class SynthLink(QObject):
         if self.state == "missing":
             return "off", "not loaded · on the MPC: LOAD HUB.WAV, then MONOSYN.WAV"
         if self.state == "original":
-            return "error", "this is the original MONOSYN.WAV · load the one from duncehat/build"
+            return "error", "this is the original MONOSYN.WAV · load the one from duncehatOS"
         if self.bits & ST_OVERLOAD:
             return "error", f"stopped itself: too much work for the MPC ({self.load} %) · press TURN ON to try again"
         if self.bits & ST_HOOKED:

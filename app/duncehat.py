@@ -1,5 +1,5 @@
 """
-duncehat.py - duncehatOS: the MPC500 on your desktop.
+duncehat.py - duncehat500: the MPC500 on your desktop.
 
     pip install PySide6 mido python-rtmidi
     python duncehat.py            real MPC over the U2MIDI cable (Open500 + MIDISCR.WAV loaded on the MPC)
@@ -68,7 +68,8 @@ from fxpage import FxPage
 from song import SongLink                         # SONG mode: 20 songs of steps (SONG tab)
 from songpage import SongPage
 
-APP = "duncehatOS"
+APP = "duncehat500"                 # what you see (window title, dialogs)
+STORAGE = "duncehatOS"              # Qt's app data folder keeps the old name, so nothing saved before the rename gets lost
 
 
 class Led(QWidget):
@@ -770,7 +771,7 @@ class MainWindow(QMainWindow):
         if not self.gridpage:
             return
         path, _ = QFileDialog.getOpenFileName(self, "Open project", self._project_dir(),
-                                              "duncehatOS projects (*.dhat.json *.json)")
+                                              "duncehat500 projects (*.dhat.json *.json)")
         if path:
             self.gridpage.set_playing(False)
             self.project.load(path)
@@ -788,7 +789,7 @@ class MainWindow(QMainWindow):
 
     def save_as(self):
         path, _ = QFileDialog.getSaveFileName(self, "Save project", os.path.join(self._project_dir(), "session.dhat.json"),
-                                              "duncehatOS projects (*.dhat.json)")
+                                              "duncehat500 projects (*.dhat.json)")
         if path:
             self.project.save(path)
             self.say(f"Saved {path}")
@@ -975,7 +976,7 @@ def _crash_log():
 def main():
     _crash_file = _crash_log()                    # noqa: F841 (kept open for the whole run)
     app = QApplication(sys.argv)
-    app.setApplicationName(APP)
+    app.setApplicationName(STORAGE)
     skin = skins.pick(sys.argv)                   # None = Original; --skin NAME tries one without saving it
     skins.apply(app, skin, STYLESHEET)            # a skin's colours go in before any widget is built
     ST.store.use_file()                           # Documents/duncehatOS/settings.json (before the window: debug.led)

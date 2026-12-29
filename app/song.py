@@ -169,7 +169,7 @@ class SongLink(QObject):
             return "The songs aren't read yet"
         if (n or self.shown) == self.current and not self.can_select():
             return (f"Song {self.current:02d} is the MPC's current song: changing it needs MIDI Screen v22 (MIDISCR.WAV "
-                    f"from duncehat/build), it runs v{L.version or '?'}")
+                    f"from duncehatOS), it runs v{L.version or '?'}")
         return None
 
     # ---- jobs

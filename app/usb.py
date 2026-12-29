@@ -171,7 +171,7 @@ class UsbController(QObject):
             return
         if not self.link.usb_ops:
             self.say.emit(f"USB: needs MIDI Screen v{P.USBOPS_VERSION} on the MPC "
-                          f"(it runs v{self.link.version}): copy duncehat/build/MIDISCR.WAV to the card")
+                          f"(it runs v{self.link.version}): copy the duncehatOS MIDISCR.WAV to the card")
             return
         if self.link.recording:
             self.say.emit("USB: the MPC is recording, stop it first")

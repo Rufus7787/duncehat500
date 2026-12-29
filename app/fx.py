@@ -224,7 +224,7 @@ class FxLink(QObject):
         if L.recording:
             return "The MPC is recording: no changes now"
         if not L.param_ops:
-            return ("Changing effects needs MIDI Screen v20 on the MPC (MIDISCR.WAV from duncehat/build): "
+            return ("Changing effects needs MIDI Screen v20 on the MPC (MIDISCR.WAV from duncehatOS): "
                     f"it runs v{L.version or '?'}")
         if not self.known():
             return "The MPC's effects aren't read yet"

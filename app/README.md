@@ -1,13 +1,13 @@
-# duncehatOS app
+# The app
 
-The MPC500 on your desktop. Two modes, and one parked:
+The MPC500 on your desktop. How it works inside; what it does is in the [main README](../README.md). The two modes it
+started with, and one that's parked:
 
 - **MPC MODE**: the front panel, drawn after photos of my own MPC500. Every pad, button, cursor key and the DATA
   wheel is clickable and drives the real MPC through Open500 (exactly as if you pressed it on the hardware).
 - **SEQ + TRACK** (live): the sequence that is selected on the MPC, straight from its memory: tracks with their
   program and mute, every note in a grid, the MPC's playhead. The MPC is the boss: nothing is copied or saved
-  in the app. It keeps following the MPC (another sequence, new notes, mutes). Side panel: LCD mirror, mini
-  remote, history. Mute/unmute on the MPC is built but only switched on with `--live-writes`.
+  in the app. It keeps following the MPC (another sequence, new notes, mutes). Editing needs LIVE EDIT on.
 - **DAW** (parked, `--daw`): the old ADVANCED grid with app-only patterns, MIDI import/export and project files.
   Comes back later as DAW mode: build things in the app, bounce them to the MPC over USB.
 
@@ -17,8 +17,8 @@ The MPC500 on your desktop. Two modes, and one parked:
 pip install PySide6 mido python-rtmidi numpy
 python duncehat.py            # real MPC (U2MIDI cable, Open500 + MIDISCR.WAV loaded)
 python duncehat.py --demo     # virtual MPC, no hardware
-python duncehat.py --live-writes   # SEQ + TRACK may write into the MPC's RAM (mute/unmute), not flash
-python duncehat.py --daw      # also show the parked DAW mode (Ctrl+3)
+python duncehat.py --live-writes   # start with LIVE EDIT on (writes into the MPC's RAM, never flash)
+python duncehat.py --daw      # also show the parked DAW mode (Ctrl+8)
 python duncehat.py --seq-debug   # print what the SEQ + TRACK watch sees (in the PowerShell window)
 ```
 
@@ -27,11 +27,12 @@ The MIDI menu (top right) lists the ports and switches between the real and the 
 
 ## How it talks to the MPC
 
-All through Open500's MIDI Screen protocol (`docs/PROTOCOL.md`), SysEx `F0 7D … F7`:
+All through Open500's MIDI Screen protocol
+([PROTOCOL.md](https://github.com/M45K/open500/blob/main/docs/PROTOCOL.md)), SysEx `F0 7D … F7`:
 
 | What | Message |
 |---|---|
-| buttons | `EVENT` 0x16: type 2 press / 3 release, key code from `sdk/mpcmod.py` EVCODE (confirmed on HW by Open500) |
+| buttons | `EVENT` 0x16: type 2 press / 3 release, key code from Open500's `sdk/mpcmod.py` EVCODE (confirmed on HW by Open500) |
 | SHIFT + key | the key code OR 0x40 (`EV_SHIFT`), as the OS does itself |
 | REC + PLAY, OVERDUB + PLAY | their own codes 0x1E / 0x1F |
 | DATA wheel | `EVENT` type 6, data = steps (fast turns are summed into one message) |
@@ -70,6 +71,15 @@ so a lost reply can't press a button twice.
 | `chop.py` | where the cuts go (hits / equal / beat grid, zero crossings) and slices → samples |
 | `wavio.py` | WAV in (any format) and out (16-bit 44.1 kHz, what the MPC loads) |
 | `pgmfile.py` | MPC500 .PGM program files (the MPC1000 format, 64 pads, 48 used) |
+| `programs.py` | the MPC's programs in SAMPLE + PROG: pads, waveform, drag-to-trim |
+| `fx.py`, `fxpage.py` | EFFECTS: link + page |
+| `song.py`, `songpage.py` | SONG: link + page |
+| `synth.py` | SYNTH: knobs for the Mono Synth add-on |
+| `card.py`, `cardwin.py`, `usb.py` | LOAD / SAVE window, Card → PC / Card → MPC |
+| `undo.py` | undo / redo of changes on the MPC |
+| `settings.py`, `options.py`, `unitsettings.py` | all settings, the Options window, the MPC's own settings |
+| `skins/` | other looks |
+| `debugserver.py` | remote control for tests (only with `--debug-port`) |
 
 Projects autosave every minute to `Documents/duncehatOS/autosave.dhat.json`.
 
@@ -96,7 +106,7 @@ Tick these off in `../notes/tests.md`:
 
 - MAIN VOLUME / REC GAIN are analog and the Q-link slider has no Open500 message yet: shown, not remote-controllable.
 - SEQ + TRACK doesn't see an in-place change made on the MPC that keeps the sequence size (e.g. a step-edited
-  velocity): press ↻ Read again. Mute writes are untested on the hardware (hence `--live-writes`).
+  velocity): press ↻ Read again.
 - DAW's Read from MPC copies the sequence into the app; editing that copy does **not** change the MPC.
   Notes go to the pad that plays them in the *current* program; tracks with another program may land on the
   wrong rows. 12 LEVELS notes show as `L1`…`L12` but play back as the plain pad. Tempo (+0x1A) is a guess.

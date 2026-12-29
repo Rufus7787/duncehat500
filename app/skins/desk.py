@@ -1,5 +1,5 @@
 """
-skins/desk.py - "Mixing Desk": duncehatOS as a studio mixing console.
+skins/desk.py - "Mixing Desk": duncehat500 as a studio mixing console.
 
 Look: a warm mid-grey console body with dark recessed wells (lists, inputs, the remote strip), dark button caps,
 cream fader caps and green / yellow / red LED meters. A light-grey body was tried first, but the SEQ grid paints its

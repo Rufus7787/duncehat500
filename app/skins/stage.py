@@ -1,5 +1,5 @@
 """
-skins/stage.py - "Stage": duncehatOS for a dark room full of friends.
+skins/stage.py - "Stage": duncehat500 for a dark room full of friends.
 
 Black, white, the MPC's yellow function print and its LED red. Nothing subtle: huge type, chunky buttons.
 The app opens on a new STAGE page (skins.add_page) with, from top to bottom:
