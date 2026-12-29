@@ -65,6 +65,7 @@ from options import OptionsWindow
 import unitsettings                               # the MPC's own global settings (Options > MPC unit)
 import fx                                         # EFFECT mode: effect set, FX1, FX2, master (EFFECTS tab)
 from fxpage import FxPage
+import logo                                    # the logo + window icon, from assets/*.svg
 from song import SongLink                         # SONG mode: 20 songs of steps (SONG tab)
 from songpage import SongPage
 
@@ -273,8 +274,9 @@ class MainWindow(QMainWindow):
         top.setStyleSheet(f"background: {C['chrome']}; border-bottom: 1px solid {C['line']};")
         tl = QHBoxLayout(top)
         tl.setContentsMargins(12, 6, 12, 6)
-        brand = QLabel("duncehat<span style='color:%s'>OS</span>" % C["accent"])
-        brand.setStyleSheet("font-size: 17px; font-weight: 900; font-style: italic; letter-spacing: 1px;")
+        brand = QLabel()
+        brand.setPixmap(logo.pixmap("logo_solid", 27))
+        brand.setToolTip(APP)
         tl.addWidget(brand)
         tl.addSpacing(18)
         self.switch = ModeSwitch(self.set_mode, ("MPC MODE", "SEQ + TRACK", "SYNTH", "HISTORY", "SAMPLE + PROG", "EFFECTS", "SONG") + (("DAW",) if daw else ()))
@@ -977,6 +979,8 @@ def main():
     _crash_file = _crash_log()                    # noqa: F841 (kept open for the whole run)
     app = QApplication(sys.argv)
     app.setApplicationName(STORAGE)
+    logo.own_taskbar_button()
+    app.setWindowIcon(logo.icon())
     skin = skins.pick(sys.argv)                   # None = Original; --skin NAME tries one without saving it
     skins.apply(app, skin, STYLESHEET)            # a skin's colours go in before any widget is built
     ST.store.use_file()                           # Documents/duncehatOS/settings.json (before the window: debug.led)

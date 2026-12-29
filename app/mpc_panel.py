@@ -3,7 +3,7 @@ mpc_panel.py - MPC MODE: the MPC500 front panel on screen, every control clickab
 
 Layout: measured on a straight top-down photo of the MPC500 and drawn in those "photo units" (body ≈ 676 x 462),
 then scaled to the window. Colours: from photos of Rufus' own unit (theme.py).
-Brand marks are NOT copied: the maker's logo and model wordmark are replaced by the duncehatOS logo.
+Brand marks are NOT copied: the maker's logo and model wordmark are replaced by the duncehat500 logo.
 
 Mouse
   pads        click = hit (higher on the pad = harder; FULL LEVEL = 127), release = note off
@@ -23,6 +23,7 @@ import math
 import random
 import time
 
+import logo
 from PySide6.QtCore import Qt, QRectF, QPointF, QTimer, Signal
 from PySide6.QtGui import (QPainter, QColor, QPen, QBrush, QLinearGradient, QRadialGradient, QPainterPath,
                            QPixmap, QFont, QPolygonF, QConicalGradient)
@@ -548,37 +549,11 @@ class MpcPanel(QWidget):
         text(p, "OPEN500 LINK", 66, 592, 6.0, C["label_dim"], align="l", spacing=0.9)
 
     def _logo_small(self, p, x, y):
-        text(p, "duncehatOS", x, y, 8.4, "#cfd0d4", italic=True)
+        text(p, "duncehat500", x, y, 8.4, "#cfd0d4", italic=True)
 
     def _logo_big(self, p, x, y):
-        """DUNCEHAT word + boxed 'os' with a little dunce hat on it (own design)."""
-        p.save()
-        f = QFont("Arial Black")
-        f.setPixelSize(100)
-        f.setWeight(QFont.Black)
-        f.setItalic(True)
-        p.setFont(f)
-        fm = p.fontMetrics()
-        k = 13.0 / 100
-        w = fm.horizontalAdvance("DUNCEHAT") * k
-        p.translate(x, y)
-        p.scale(k, k)
-        path = QPainterPath()
-        path.addText(QPointF(0, 0), f, "DUNCEHAT")
-        p.setPen(QPen(QColor("#d8d9dd"), 3.0))
-        p.setBrush(Qt.NoBrush)
-        p.drawPath(path)
-        p.restore()
-        bx = x + w + 3
-        p.setPen(QPen(QColor("#d8d9dd"), 0.9))
-        p.setBrush(Qt.NoBrush)
-        p.drawRoundedRect(QRectF(bx, y - 10, 15, 11), 2, 2)
-        text(p, "os", bx + 7.5, y - 4.5, 8.0, "#d8d9dd")
-        p.setPen(Qt.NoPen)
-        p.setBrush(qc("label_fn"))
-        p.drawPolygon(QPolygonF([QPointF(bx + 1, y - 10), QPointF(bx + 8, y - 10), QPointF(bx + 3.5, y - 17)]))
-        p.setBrush(QColor("#ffffff"))
-        p.drawEllipse(QPointF(bx + 3.5, y - 17), 1.1, 1.1)
+        """DUNCEHAT + the boxed 500 with the hat on it (own design, assets/logo.svg)."""
+        logo.draw(p, "logo", x, y, 92)
         text(p, "R E M O T E   P R O D U C T I O N   C E N T E R", x + 1, y + 6, 3.6, "#c8c9cd", align="l")
 
     def _is_down(self, c):
